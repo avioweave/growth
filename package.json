@@ -1,0 +1,39 @@
+{
+  "name": "@avioweave/growth",
+  "version": "0.1.0",
+  "description": "AvioWeave Growth: shared growth/maturity engine for three.js. Seasonal plant phenology (extracted from @avioweave/plants: day-of-year growth stages driven by a planting/emergence date plus USDA zone or latitude) plus a generic age-based lifecycle-stage system (baby/child/teen/young-adult/mature/midlife/senior and other real per-species stage shapes, e.g. a honeybee's egg/larva/pupa/adult) for any organism that ages over a lifespan. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "avioweave",
+    "phenology",
+    "seasons",
+    "lifecycle",
+    "growth",
+    "maturity",
+    "climate",
+    "procedural",
+    "flight-simulator"
+  ],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "homepage": "https://avioweave.github.io/growth/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avioweave/growth.git"
+  },
+  "private": true
+}

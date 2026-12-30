@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Growth demo</title>
+<meta name="description" content="Shared growth/maturity engine: seasonal plant phenology timeline plus age-based lifecycle stages for a human-like and a honeybee example.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #14181c; color: #e8ecef; }
+  main { max-width: 880px; margin: 0 auto; padding: 20px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h1 a { color: #e8ecef; text-decoration: none; }
+  h2 { font-size: 16px; margin: 36px 0 4px; border-top: 1px solid #2a3137; padding-top: 18px; }
+  p.lede { color: #9aa6ad; margin-top: 0; }
+  a.home { color: #7fb3ff; }
+  .panel { background: #1b2126; border: 1px solid #2a3137; border-radius: 10px; padding: 16px 18px; margin-top: 10px; }
+  label { display: block; margin: 10px 0 4px; color: #b6c0c6; font-size: 13px; }
+  input[type=range] { width: 100%; }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 260px; }
+  .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 6px; border: 1px solid #0006; }
+  .readout { font-size: 14px; margin-top: 8px; }
+  .readout b { color: #ffd36b; }
+  .bar { height: 14px; border-radius: 7px; background: #0d1114; overflow: hidden; margin-top: 6px; border: 1px solid #2a3137; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, #4a7ac9, #7fd0a0); }
+  .stages { display: flex; gap: 2px; margin-top: 6px; font-size: 11px; color: #7a868c; }
+  .stages > span { flex: 1; text-align: center; padding: 3px 0; border-radius: 4px; background: #0d1114; border: 1px solid #2a3137; }
+  .stages > span.active { background: #39506b; color: #fff; border-color: #5c7ea3; }
+  footer { color: #7a868c; font-size: 13px; margin-top: 40px; }
+  code { color: #ffd36b; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="https://github.com/avioweave/growth#readme">AvioWeave Growth</a></h1>
+  <p class="lede"><a class="home" href="https://avioweave.github.io/">&larr; AvioWeave</a> &middot; shared growth/maturity engine: seasonal plant phenology (one year) and age-based lifecycle stages (a lifespan), as plain data/math with no three.js dependency.</p>
+
+  <h2>Seasonal phenology: a day-of-year timeline</h2>
+  <p class="lede">Drives <code>plantState()</code> with a built-in sample species (shaped like a rosette weed such as a dandelion) across the year, with a climate-zone shift applied.</p>
+  <div class="panel">
+    <label for="doy">Day of year: <b id="doyLabel">190</b></label>
+    <input type="range" id="doy" min="1" max="365" value="190">
+    <label for="zone">USDA zone (climate shift): <b id="zoneLabel">7a</b></label>
+    <input type="range" id="zone" min="3" max="10" step="0.5" value="7">
+    <div class="readout" id="phenoReadout"></div>
+  </div>
+
+  <h2>Age-based lifecycle: human-equivalent reference stages</h2>
+  <p class="lede"><code>HUMAN_LIFE_STAGES</code>: 7 stages (baby, child, teen, young-adult, mature, midlife, senior), minAgeYears in real years.</p>
+  <div class="panel">
+    <label for="humanAge">Age: <b id="humanAgeLabel">25</b> years</label>
+    <input type="range" id="humanAge" min="0" max="90" step="0.25" value="25">
+    <div class="readout" id="humanReadout"></div>
+    <div class="bar"><span id="humanMaturityBar"></span></div>
+    <div class="stages" id="humanStages"></div>
+  </div>
+
+  <h2>Age-based lifecycle: honeybee worker (genuinely different shape)</h2>
+  <p class="lede"><code>HONEYBEE_WORKER_LIFECYCLE</code>: 4 stages (egg, larva, pupa, adult-worker) &mdash; different COUNT and different MEANING (total metamorphosis across days, not development across decades). Same slider mechanics, same <code>stageAt()</code> call, a completely different timeline underneath.</p>
+  <div class="panel">
+    <label for="beeAge">Age: <b id="beeAgeLabel">1.0</b> days</label>
+    <input type="range" id="beeAge" min="0" max="35" step="0.1" value="1">
+    <div class="readout" id="beeReadout"></div>
+    <div class="bar"><span id="beeMaturityBar"></span></div>
+    <div class="stages" id="beeStages"></div>
+  </div>
+
+  <footer>
+    Part of the <a class="home" href="https://github.com/avioweave">AvioWeave</a> family. Extracted from
+    <a href="https://github.com/avioweave/plants">@avioweave/plants</a>' phenology/climate engine; lifecycle module is new.
+    Source: <a href="https://github.com/avioweave/growth">github.com/avioweave/growth</a>.
+  </footer>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

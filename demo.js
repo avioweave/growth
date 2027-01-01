@@ -1,5 +1,6 @@
 // AvioWeave Growth demo: plain canvas-free DOM, no three.js needed -- this package is pure data/math.
-import { plantState, phaseName, climateShift, zoneName } from './src/phenology.js';
+import { plantState, phaseName } from './src/phenology.js';
+import { climateShift, zoneName } from './src/climate.js';
 import { stageAt, daysToYears, HUMAN_LIFE_STAGES, HONEYBEE_WORKER_LIFECYCLE } from './src/lifecycle.js';
 
 // --- seasonal phenology panel -------------------------------------------------------------------------------
